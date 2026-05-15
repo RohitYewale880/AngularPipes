@@ -5,16 +5,20 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { SummarypipePipe } from './pipes/summarypipe.pipe';
 import { SummarywordPipe } from './pipes/summaryword.pipe';
+import { FilterPipePipe } from './pipes/filter-pipe.pipe';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
     AppComponent,
     SummarypipePipe,
-    SummarywordPipe
+    SummarywordPipe,
+    FilterPipePipe
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,6 +1,61 @@
+<div class="container">
+  <div class="row mt-5">
+    <div class="col-md-10">
+      <input type="text" [(ngModel)]="searchvalue" placeholder="Search here" class="form-control">
+    </div>
+    <div class="col-md-2">
+      <select 
+      (click)="ontypeclick($event)"
+      class="form-control">
+        <option value=""></option>
+        <option value="name">Player Name</option>
+        <option value="country">Player Country</option>
+        <option value="role">Player Role</option>
+        <option value="age">Player Age</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="table-responsive mt-5">
+        <table class="table table-bordered">
+          <thead>
+              <tr>
+                <th>Sr.No</th>
+                <th>Name</th>
+                <th>Country</th>
+                <th>Role</th>
+                <th>Age</th>
+                <th>Matches Played</th>
+                <th>Total Runs</th>
+                <th>Total Wickets</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cri of criArray | filterPipe : searchvalue : serchtype; index as i">
+                <td>{{i + 1}}</td>
+                <td>{{cri.name}}</td>
+                <td>{{cri.country}}</td>
+                <td>{{cri.role}}</td>
+                <td>{{cri.age}}</td>
+                <td>{{cri.matchesPlayed}}</td>
+                <td>{{cri.totalRuns}}</td>
+                <td>{{cri.totalWickets}}</td>
+              </tr>
+            </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="container mt-5">
   <div class="row">
     <div class="col-md-12">
+
+      <br><br><br>
+      <br>
 
       <h2>Custome Pipe(SummaryPipeWords - default paremeter5) </h2>
       <p class="alert alert-info">{{title | summaryword}}</p>
@@ -43,7 +98,7 @@
       <p class="alert alert-info">{{date | date}}</p>
       <p class="alert alert-info">{{date | date : 'fullDate'}}</p>
       <p class="alert alert-info">{{date | date : 'shortDate'}}</p>
-    
+
     </div>
   </div>
 </div>
